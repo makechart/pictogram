@@ -128,6 +128,11 @@ mod = ({ctx, t}) ->
         list = @data.map (d) -> {cat: '', name: d.name}
 
     list.map (d,i) -> d._idx = i
+    # 配色依類別在資料裡出現的順序 ( 圖例是排過序的, 先拿色的話顏色會跟著畫了幾次而變 ),
+    # 也讓換資料後舊類別不再佔著色號. reset → set ( 整個色盤, tag 指定的類別才會先佔好它的顏色 ) → 依資料順序分配
+    @tint.reset!
+    if @cfg.palette => @tint.set @cfg.palette
+    if @binding.cat => Array.from(new Set(@data.map -> it.cat)).map ~> @tint.get it
     @cats.sort!
     @legend.data @cats.map(-> {key: it, text: it})
 
