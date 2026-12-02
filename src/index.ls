@@ -26,7 +26,7 @@ module.exports =
   pkg:
     name: 'pictogram', version: '0.0.1'
     # lite: 不帶 d3 的 base. 補間改用 chart.anim, 可以逐格錄影 ( 見 @plotdb/chart utils/anim )
-    extend: {name: "@makechart/base", path: "lite/index.html"}
+    extend: {name: "@makechart/base", version: "^0.2.2", path: "lite/index.html"}
     dependencies: [
       {name: "ldfile", version: \main, path: "index.min.js"}
       {name: "potrace-wasm", version: \main, path: "index.js", global: true}
