@@ -29,7 +29,9 @@ module.exports =
     extend: {name: "@makechart/base", version: "^0.2.2", path: "lite/index.html"}
     dependencies: [
       {name: "ldfile", version: \main, path: "index.min.js"}
-      {name: "potrace-wasm", version: \main, path: "index.js", global: true}
+      # prop: 只取 loadFromCanvas. 沒寫的話 rescope 會在隱藏 iframe 裡用 eval 偵測匯出, 測完把 emscripten 的全域變數清掉,
+      # wasm 非同步初始化回來時找不到 assert, 丟 "assert is not a function" ( 實際用的那份不受影響 ). global: true 對 js 沒作用
+      {name: "potrace-wasm", version: \main, path: "index.js", prop: <[loadFromCanvas]>}
     ]
     i18n: {}
   init: ({root, ctx, t, pubsub}) ->

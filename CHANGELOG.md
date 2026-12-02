@@ -1,5 +1,10 @@
 # Change Logs
 
+## v0.0.8
+
+ - fix bug: loading `potrace-wasm` threw "assert is not a function" ( from the export detection of @plotdb/rescope in its hidden iframe ). declare the export ( `prop: ["loadFromCanvas"]` ) so the detection is skipped, and the emscripten globals are no longer exported to the chart context
+
+
 ## v0.0.7
 
  - fix bug: colors were assigned to the sorted legend first and never reset, so they depended on how many times the chart was drawn and on earlier data. colors are now assigned in the order categories first appear in the data. palette tags still decide the colors of the tagged items. snapshots updated
