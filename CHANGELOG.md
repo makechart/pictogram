@@ -1,5 +1,10 @@
 # Change Logs
 
+## v0.0.7
+
+ - fix bug: colors were assigned to the sorted legend first and never reset, so they depended on how many times the chart was drawn and on earlier data. colors are now assigned in the order categories first appear in the data. palette tags still decide the colors of the tagged items. snapshots updated
+
+
 ## v0.0.6
 
  - specify the `@makechart/base` version in `extend` ( `^0.2.2` ), instead of always loading the latest base ( main )
