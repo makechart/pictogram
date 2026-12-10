@@ -49,3 +49,14 @@ mctest.suite do
         for i from 1 to 3
           c.anim.step 100
           ctx.capture "t#{i * 100}"
+
+# 樣式預設集 ( mod.styles ): 直接拿 mod 裡的 config 套, 跟網站一樣只合併部分設定
+style = (id) -> (c) ->
+  c.config c.mod.styles.find(-> it.id == id).config
+  c.parse!; c.bind!; c.resize!; c.render!
+mctest.suite do
+  size: [480, 360]
+  quiet: 600
+  data: cat: mk 30
+  cases: <[default airy crowd vivid dark]>.map (id) ->
+    name: "style-#id", data: \cat, steps: [style(id)]

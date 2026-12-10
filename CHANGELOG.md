@@ -1,5 +1,11 @@
 # Change Logs
 
+## v0.0.9
+
+ - add style presets ( `mod.styles` ): default, airy ( 寬鬆 ), crowd ( 人群 ), vivid ( 鮮豔 ), dark ( 深色 )
+ - sync `pkg.version` in the module with `package.json`
+
+
 ## v0.0.8
 
  - fix bug: loading `potrace-wasm` threw "assert is not a function" ( from the export detection of @plotdb/rescope in its hidden iframe ). declare the export ( `prop: ["loadFromCanvas"]` ) so the detection is skipped, and the emscripten globals are no longer exported to the chart context
